@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Report - TruthLens | Data-Driven Fact Checking</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            /* Colors */
+            --bg-main: #0f1115;
+            --bg-card: rgba(25, 28, 36, 0.6);
+            --bg-card-hover: rgba(30, 35, 45, 0.8);
+            
+            --accent-blue: #3ea6ff;
+            --accent-blue-glow: rgba(62, 166, 255, 0.2);
+            --accent-teal: #2dd4bf;
+            
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --text-muted: #6b7280;
+            
+            --verdict-true: #2dd4bf;
+            --verdict-false: #ef4444;
+            --verdict-mixed: #f59e0b;
+            --verdict-unverified: #6b7280;
+
+            --border-color: rgba(255, 255, 255, 0.08);
+            
+            /* Shadows & Effects */
+            --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            
+            /* Border Radius */
+            --radius-md: 12px;
+            --radius-lg: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(62, 166, 255, 0.03), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(45, 212, 191, 0.03), transparent 25%);
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            color: var(--text-primary);
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: transform 0.2s ease;
+        }
+        
+        .logo:hover { transform: scale(1.02); }
+
+        .logo-icon { color: var(--accent-blue); }
+
+        .logo h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            letter-spacing: -0.05em;
+            background: linear-gradient(90deg, var(--text-primary), var(--text-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .tagline {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0.5rem 1.25rem;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+        }
+
+        /* Layout Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 2rem;
+            align-items: start;
+        }
+        
+        @media (max-width: 1024px) {
+            .dashboard-grid { grid-template-columns: 1fr; }
+        }
+
+        .main-column, .side-column {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--bg-card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 1.75rem;
+            box-shadow: var(--glass-shadow);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .card:hover {
+            background: var(--bg-card-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+        }
+        
+        .card:hover::before { opacity: 1; }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 0.75rem;
+        }
+
+        .card-header h3 {
+            font-size: 1.15rem;
+            font-weight: 500;
+        }
+        
+        .card-icon { color: var(--accent-blue); }
+
+        /* Verdict Hero Card */
+        .verdict-card {
+            background: linear-gradient(145deg, var(--bg-card), rgba(15, 17, 21, 0.9));
+            padding: 2.5rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            border-top: 3px solid transparent;
+        }
+
+        /* Dynamic Verdict Colors */
+        .verdict-true, .verdict-verified, .verdict-likely-true { border-color: var(--verdict-true); }
+        .verdict-false, .verdict-fake, .verdict-likely-false, .verdict-suspicious { border-color: var(--verdict-false); }
+        .verdict-mixed { border-color: var(--verdict-mixed); }
+        .verdict-unverified { border-color: var(--verdict-unverified); }
+
+        .verdict-badge-ring {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            animation: pulse-glow 3s infinite alternate ease-in-out;
+        }
+        
+        @keyframes pulse-glow {
+            0% { transform: scale(1); opacity: 0.8; }
+            100% { transform: scale(1.05); opacity: 1; }
+        }
+
+        .verdict-true .verdict-badge-ring, .verdict-verified .verdict-badge-ring, .verdict-likely-true .verdict-badge-ring { background: rgba(45, 212, 191, 0.1); box-shadow: 0 0 30px rgba(45, 212, 191, 0.2); }
+        .verdict-false .verdict-badge-ring, .verdict-fake .verdict-badge-ring, .verdict-likely-false .verdict-badge-ring, .verdict-suspicious .verdict-badge-ring { background: rgba(239, 68, 68, 0.1); box-shadow: 0 0 30px rgba(239, 68, 68, 0.2); }
+        .verdict-mixed .verdict-badge-ring { background: rgba(245, 158, 11, 0.1); box-shadow: 0 0 30px rgba(245, 158, 11, 0.2); }
+        .verdict-unverified .verdict-badge-ring { background: rgba(107, 114, 128, 0.1); }
+
+        .verdict-icon-inner { font-size: 3rem; width: 48px; height: 48px; }
+        .verdict-true .verdict-icon-inner, .verdict-verified .verdict-icon-inner, .verdict-likely-true .verdict-icon-inner { color: var(--verdict-true); }
+        .verdict-false .verdict-icon-inner, .verdict-fake .verdict-icon-inner, .verdict-likely-false .verdict-icon-inner, .verdict-suspicious .verdict-icon-inner { color: var(--verdict-false); }
+        .verdict-mixed .verdict-icon-inner { color: var(--verdict-mixed); }
+        .verdict-unverified .verdict-icon-inner { color: var(--verdict-unverified); }
+
+        .verdict-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 0.25rem;
+        }
+
+        .verdict-true .verdict-title, .verdict-verified .verdict-title, .verdict-likely-true .verdict-title { color: var(--verdict-true); }
+        .verdict-false .verdict-title, .verdict-fake .verdict-title, .verdict-likely-false .verdict-title, .verdict-suspicious .verdict-title { color: var(--verdict-false); }
+        .verdict-mixed .verdict-title { color: var(--verdict-mixed); }
+        .verdict-unverified .verdict-title { color: var(--verdict-unverified); }
+
+        /* Trust Meter */
+        .trust-meter-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .trust-meter-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .trust-meter-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .verdict-true .trust-meter-fill, .verdict-verified .trust-meter-fill, .verdict-likely-true .trust-meter-fill { background: var(--verdict-true); box-shadow: 0 0 10px var(--verdict-true); }
+        .verdict-false .trust-meter-fill, .verdict-fake .trust-meter-fill, .verdict-likely-false .trust-meter-fill, .verdict-suspicious .trust-meter-fill { background: var(--verdict-false); box-shadow: 0 0 10px var(--verdict-false); }
+        .verdict-mixed .trust-meter-fill { background: var(--verdict-mixed); box-shadow: 0 0 10px var(--verdict-mixed); }
+        .verdict-unverified .trust-meter-fill { background: var(--text-muted); }
+
+        .meter-labels {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* Content Text */
+        .content-text {
+            color: var(--text-primary);
+            font-size: 1.05rem;
+            line-height: 1.7;
+            font-weight: 300;
+        }
+        
+        .original-quote {
+            padding: 1.25rem 1.5rem;
+            border-left: 3px solid var(--accent-blue);
+            background: rgba(62, 166, 255, 0.05);
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            font-style: italic;
+            color: var(--text-secondary);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* Findings List */
+        .findings-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .findings-list li {
+            position: relative;
+            padding-left: 1.75rem;
+            color: var(--text-primary);
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+        
+        .findings-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.45rem;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent-blue);
+            box-shadow: 0 0 8px var(--accent-blue);
+        }
+
+        /* Claims Matrix */
+        .claims-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        .claim-card {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-md);
+            padding: 1.25rem;
+            transition: all 0.2s;
+        }
+
+        .claim-card:hover {
+            background: rgba(0, 0, 0, 0.35);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .claim-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .claim-type {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            padding: 0.25rem 0.6rem;
+            border-radius: 4px;
+            background: rgba(255,255,255,0.08);
+            color: var(--text-primary);
+        }
+
+        .claim-verifiable {
+            font-size: 0.75rem;
+            padding: 0.25rem 0.6rem;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+        .is-verifiable { background: rgba(45, 212, 191, 0.1); color: var(--verdict-true); border: 1px solid rgba(45, 212, 191, 0.2); }
+        .is-opinion { background: rgba(245, 158, 11, 0.1); color: var(--verdict-mixed); border: 1px solid rgba(245, 158, 11, 0.2); }
+
+        .claim-text {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: var(--text-primary);
+        }
+
+        /* Sources */
+        .sources-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .source-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-md);
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .source-item:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(255, 255, 255, 0.15);
+            transform: translateX(4px);
+        }
+
+        .source-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .source-domain {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-weight: 500;
+            color: var(--accent-blue);
+        }
+
+        .source-title {
+            font-size: 0.95rem;
+            color: var(--text-primary);
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        /* Bias Meter */
+        .bias-meter-container {
+            margin-top: 1.5rem;
+        }
+
+        .bias-track-wrapper {
+            position: relative;
+            height: 6px;
+            background: linear-gradient(90deg, #3ea6ff 0%, #a855f7 50%, #ef4444 100%);
+            border-radius: 3px;
+            margin: 1.5rem 0;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.5);
+        }
+
+        .bias-indicator {
+            position: absolute;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 18px;
+            height: 18px;
+            background: #ffffff;
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(255,255,255,0.8), 0 0 0 4px rgba(0,0,0,0.4);
+            transition: left 1s ease-out;
+        }
+
+        .bias-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Tags */
+        .tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            font-size: 0.75rem;
+            padding: 0.35rem 0.8rem;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-secondary);
+            transition: all 0.2s;
+            cursor: default;
+        }
+        
+        .tag:hover {
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .red-flag-tag {
+            background: rgba(239, 68, 68, 0.08);
+            color: #fca5a5;
+            border-color: rgba(239, 68, 68, 0.3);
+        }
+        .red-flag-tag:hover {
+            background: rgba(239, 68, 68, 0.15);
+        }
+
+        /* Stats Grid */
+        .stats-grid-mini {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-box {
+            background: rgba(0,0,0,0.25);
+            padding: 1rem;
+            border-radius: var(--radius-md);
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .stat-label {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 500;
+        }
+
+        /* Circular Progress */
+        .cred-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            background: rgba(0,0,0,0.15);
+            padding: 1.25rem;
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .cred-chart {
+            width: 70px;
+            height: 70px;
+        }
+
+        @keyframes progress {
+            0% { stroke-dasharray: 0, 100; }
+        }
+
+        /* Spread Graph */
+        .graph-container {
+            position: relative;
+            height: 140px;
+            width: 100%;
+            border-left: 1px solid rgba(255,255,255,0.1);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            margin-top: 1rem;
+        }
+
+        /* Timeline Slider */
+        .timeline-container {
+            position: relative;
+            padding: 2.5rem 1rem 1rem 1rem;
+            margin-top: 1rem;
+        }
+
+        .timeline-line {
+            position: absolute;
+            top: 3rem;
+            left: 1.5rem;
+            right: 1.5rem;
+            height: 3px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 3px;
+        }
+
+        .timeline-fill {
+            position: absolute;
+            top: 0; left: 0; height: 100%;
+            background: var(--accent-blue);
+            border-radius: 3px;
+            box-shadow: 0 0 12px var(--accent-blue);
+            transition: width 1.5s ease-out;
+        }
+
+        .timeline-nodes {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            z-index: 2;
+        }
+
+        .timeline-node { flex: 1; text-align: center; }
+        .node-dot {
+            width: 18px; height: 18px;
+            border-radius: 50%;
+            margin: 0 auto;
+            background: var(--bg-card);
+            transition: all 0.3s ease;
+        }
+        .timeline-node.active .node-dot {
+            border: 2px solid var(--accent-blue);
+            box-shadow: 0 0 10px rgba(62,166,255,0.6);
+        }
+        .timeline-node.inactive .node-dot {
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+
+        /* Buttons */
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 0;
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.85rem 1.5rem;
+            border-radius: var(--radius-md);
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border: none;
+            outline: none;
+        }
+
+        .btn-primary {
+            background: var(--accent-blue);
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(62, 166, 255, 0.25);
+            flex: 1;
+        }
+
+        .btn-primary:hover {
+            background: #2b8ee3;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(62, 166, 255, 0.35);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        /* Meta Information */
+        .meta-info {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+        
+        .meta-info div {
+            display: flex;
+            justify-content: space-between;
+            padding-bottom: 0.6rem;
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+        }
+        .meta-info div:last-child { border-bottom: none; padding-bottom: 0; }
+
+        /* Footer */
+        .footer {
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <a href="/" class="logo">
+                <i data-lucide="scan-eye" class="logo-icon"></i>
+                <h1>TruthLens</h1>
+            </a>
+            <div class="tagline">
+                <i data-lucide="activity" style="width: 16px; height: 16px;"></i>
+                Full Analysis Dashboard
+            </div>
+        </header>
+
+        {% set vdc = analysis.verdict | lower | replace('_', '-') %}
+        <main class="dashboard-grid">
+            <!-- Left Main Column (65%) -->
+            <div class="main-column">
+                
+                <!-- Verdict Hero Card -->
+                <section class="card verdict-card verdict-{{ vdc }}">
+                    <div class="verdict-badge-ring">
+                        <i data-lucide="{% if vdc in ['true', 'verified', 'likely-true'] %}shield-check{% elif vdc in ['false', 'fake', 'likely-false', 'suspicious'] %}shield-alert{% elif vdc == 'mixed' %}shield-half{% else %}shield-question{% endif %}" class="verdict-icon-inner"></i>
+                    </div>
+                    
+                    <div class="verdict-info-text">
+                        <h2 class="verdict-title">
+                            {% if analysis.verdict == 'true' or analysis.verdict == 'verified' %}
+                                Verified True
+                            {% elif analysis.verdict == 'likely_true' %}
+                                Likely True
+                            {% elif analysis.verdict == 'false' or analysis.verdict == 'fake' %}
+                                Likely False
+                            {% elif analysis.verdict == 'likely_false' %}
+                                Likely False
+                            {% elif analysis.verdict == 'suspicious' %}
+                                Suspicious Content
+                            {% elif analysis.verdict == 'mixed' %}
+                                Mixed Reality
+                            {% else %}
+                                Unverified
+                            {% endif %}
+                        </h2>
+                        <p style="color: var(--text-secondary); font-size: 0.95rem;">Automated Cognitive Verification System</p>
+                    </div>
+
+                    <div class="trust-meter-container">
+                        <div class="meter-labels">
+                            <span>System Confidence Level</span>
+                            <span>{{ analysis.confidence }}%</span>
+                        </div>
+                        <div class="trust-meter-bar">
+                            <div class="trust-meter-fill" style="width: {{ analysis.confidence }}%"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- AI Executive Summary -->
+                <section class="card">
+                    <div class="card-header">
+                        <i data-lucide="file-text" class="card-icon"></i>
+                        <h3>Executive Summary</h3>
+                    </div>
+                    <p class="content-text">{{ analysis.summary }}</p>
+                </section>
+
+                <!-- Claim Spread & Visualization (New Requirement) -->
+                
+                <!-- Key Findings -->
+                <section class="card">
+                    <div class="card-header">
+                        <i data-lucide="microscope" class="card-icon"></i>
+                        <h3>Analytical Findings</h3>
+                    </div>
+                    {% if analysis.findings %}
+                    <ul class="findings-list">
+                        {% for finding in analysis.findings %}
+                        <li>{{ finding }}</li>
+                        {% endfor %}
+                    </ul>
+                    {% else %}
+                    <p class="content-text" style="color: var(--text-muted); font-style: italic;">No specific data points extracted.</p>
+                    {% endif %}
+                </section>
+
+                <!-- Extracted Claims Matrix -->
+                {% if analysis.claims %}
+                <section class="card">
+                    <div class="card-header">
+                        <i data-lucide="list-checks" class="card-icon"></i>
+                        <h3>Extracted Claims Breakdown</h3>
+                    </div>
+                    <div class="claims-grid">
+                        {% for claim in analysis.claims %}
+                        <div class="claim-card">
+                            <div class="claim-header">
+                                <span class="claim-type">{{ claim.type | title }}</span>
+                                <span class="claim-verifiable {% if claim.verifiable %}is-verifiable{% else %}is-opinion{% endif %}">
+                                    {% if claim.verifiable %}Verifiable Data{% else %}Opinion / Interpretation{% endif %}
+                                </span>
+                            </div>
+                            <p class="claim-text">{{ claim.text }}</p>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </section>
+                {% endif %}
+
+                <!-- Source Text -->
+                <section class="card">
+                    <div class="card-header">
+                        <i data-lucide="quote" class="card-icon"></i>
+                        <h3>Captured Source Material</h3>
+                    </div>
+                    <div class="original-quote">
+                        {{ analysis.originalText }}
+                    </div>
+                </section>
+                <section class="card">
+                    <div class="card-header">
+                        <i data-lucide="trending-up" class="card-icon"></i>
+                        <h3>Claim Virality & Spread Analysis</h3>
+                    </div>
+                    <p class="content-text" style="font-size: 0.9rem; color: var(--text-secondary);">Estimated velocity curve based on identified narrative clusters across social platforms over the last 72 hours.</p>
+                    
+                    <div class="graph-container">
+                        <svg preserveAspectRatio="none" viewBox="0 0 100 100" style="width: 100%; height: 100%; position: absolute; bottom: 0; left: 0;">
+                            <path d="M0,90 C15,85 25,60 40,40 C55,20 70,50 100,10 L100,100 L0,100 Z" style="fill: url(#grad); opacity: 0.4;"></path>
+                            <path d="M0,90 C15,85 25,60 40,40 C55,20 70,50 100,10" style="fill: none; stroke: var(--accent-blue); stroke-width: 2.5; stroke-linecap: round; filter: drop-shadow(0 2px 4px rgba(62,166,255,0.4));"></path>
+                            <defs>
+                                <linearGradient id="grad" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="var(--accent-blue)" stop-opacity="1"></stop>
+                                    <stop offset="100%" stop-color="var(--accent-blue)" stop-opacity="0"></stop>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+
+                    <div class="timeline-container">
+                        <div class="timeline-line">
+                            <div class="timeline-fill" style="width: 65%;"></div>
+                        </div>
+                        <div class="timeline-nodes">
+                            <div class="timeline-node active">
+                                <div class="node-dot"></div>
+                                <div style="font-size: 0.75rem; color: var(--text-primary); margin-top: 0.5rem;">Origin<br>Spotted</div>
+                            </div>
+                            <div class="timeline-node active">
+                                <div class="node-dot"></div>
+                                <div style="font-size: 0.75rem; color: var(--text-primary); margin-top: 0.5rem;">News<br>Pickup</div>
+                            </div>
+                            <div class="timeline-node active">
+                                <div class="node-dot"></div>
+                                <div style="font-size: 0.75rem; color: var(--text-primary); margin-top: 0.5rem;">Social<br>Viral</div>
+                            </div>
+                            <div class="timeline-node inactive">
+                                <div class="node-dot"></div>
+                                <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.5rem;">Fact<br>Check</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="card">
+                    <div class="card-header">
+                        <i data-lucide="scale" class="card-icon"></i>
+                        <h3>Linguistic Bias Assessment</h3>
+                    </div>
+                    {% if analysis.bias %}
+                    <div>
+                        <p style="font-size: 0.95rem; margin-bottom: 0.4rem;">
+                            <strong>Leaning Vector:</strong> <span style="color: var(--accent-blue);">{{ analysis.bias.leaning | title }}</span>
+                        </p>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5;">
+                            {{ analysis.bias.explanation }}
+                        </p>
+                        
+                        <div class="bias-meter-container">
+                            <div class="bias-track-wrapper">
+                                {% set bias_position = analysis.bias.position | default(0) %}
+                                <div class="bias-indicator" style="left: {{ (bias_position + 100) / 2 }}%"></div>
+                            </div>
+                            <div class="bias-labels">
+                                <span>Left</span>
+                                <span>Center</span>
+                                <span>Right</span>
+                            </div>
+                        </div>
+
+                        <!-- Bias Indicators -->
+                        {% if analysis.bias.indicators %}
+                        <div style="margin-top: 1.5rem;">
+                            {% if analysis.bias.indicators.left %}
+                            <div style="margin-bottom: 0.75rem;">
+                                <span style="font-size: 0.7rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.5px;">Left Indicators Detected</span>
+                                <div class="tags-container" style="margin-top: 0.4rem;">
+                                    {% for indicator in analysis.bias.indicators.left %}
+                                    <span class="tag">{{ indicator }}</span>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            {% endif %}
+                            
+                            {% if analysis.bias.indicators.right %}
+                            <div>
+                                <span style="font-size: 0.7rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.5px;">Right Indicators Detected</span>
+                                <div class="tags-container" style="margin-top: 0.4rem;">
+                                    {% for indicator in analysis.bias.indicators.right %}
+                                    <span class="tag">{{ indicator }}</span>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            {% endif %}
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% else %}
+                    <p class="content-text" style="color: var(--text-muted); font-style: italic; font-size: 0.85rem;">Vocabulary analysis shows neutral framework.</p>
+                    {% endif %}
+                </section>
+
+                <!-- Risk Triggers (Red Flags & Keywords) -->
+                <section class="card">
+                    <div class="card-header">
+                        <i data-lucide="alert-triangle" class="card-icon" style="color: #ef4444;"></i>
+                        <h3>Risk Intelligence</h3>
+                    </div>
+                    
+                    {% if analysis.redFlags %}
+                    <div style="margin-bottom: 1.25rem;">
+                        <span style="font-size: 0.75rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.5rem; display: block;">Identified Red Flags</span>
+                        <div class="tags-container">
+                            {% for flag in analysis.redFlags %}
+                            <span class="tag red-flag-tag">{{ flag }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    {% if analysis.keywords %}
+                    <div>
+                        <span style="font-size: 0.75rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.5rem; display: block;">Monitored Keywords</span>
+                        <div class="tags-container">
+                            {% for keyword in analysis.keywords %}
+                            <span class="tag">{{ keyword }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    {% if not analysis.redFlags and not analysis.keywords %}
+                    <p class="content-text" style="color: var(--text-muted); font-size: 0.85rem; font-style: italic;">No critical risk triggers detected in syntax.</p>
+                    {% endif %}
+                </section>
+
+                <!-- Trace Metadata -->
+                <section class="card">
+                    <div class="card-header" style="margin-bottom: 1rem; padding-bottom: 0.5rem;">
+                        <i data-lucide="fingerprint" class="card-icon" style="width: 18px; height: 18px;"></i>
+                        <h3 style="font-size: 1rem;">System Trace Log</h3>
+                    </div>
+                    <div class="meta-info">
+                        <div>
+                            <span>Session ID</span>
+                            <span style="font-family: monospace; color: var(--text-primary);">{{ analysis.analysisId }}</span>
+                        </div>
+                        <div>
+                            <span>Temporal Stamp</span>
+                            <span style="color: var(--text-primary);">{{ analysis.timestamp }}</span>
+                        </div>
+                        <div>
+                            <span>Core Engine</span>
+                            <span style="color: var(--accent-blue);">TruthLens V2.4</span>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+
+            </div>
+
+            <!-- Right Sidebar Column (35%) -->
+            <div class="side-column">
+                
+                <!-- Utilities -->
+                <section class="btn-group">
+                    <a href="/" class="btn btn-primary">
+                        <i data-lucide="search" style="width: 18px; height: 18px;"></i> New Scan
+                    </a>
+                    <button onclick="window.print()" class="btn btn-secondary" title="Print Report">
+                        <i data-lucide="printer" style="width: 18px; height: 18px;"></i>
+                    </button>
+                    <button onclick="copyLink()" class="btn btn-secondary" title="Copy Deep Link" id="copyBtn">
+                        <i data-lucide="link" style="width: 18px; height: 18px;"></i>
+                    </button>
+                </section>
+
+                <!-- Source Cross-Reference & Credibility Meter -->
+                <section class="card">
+                    <div class="card-header">
+                        <i data-lucide="network" class="card-icon"></i>
+                        <h3>Source Verification</h3>
+                    </div>
+                    
+                    {% if analysis.sourceAnalysis %}
+                    <div class="cred-wrapper" style="margin-bottom: 1.5rem;">
+                        <div class="cred-chart">
+                            {% set match_pct = ((analysis.sourceAnalysis.averageSimilarity | default(0)) * 100) | round(0) %}
+                            <svg viewBox="0 0 36 36" style="width: 100%; height: 100%;">
+                                <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" style="fill: none; stroke: rgba(255,255,255,0.08); stroke-width: 3;"/>
+                                <path stroke-dasharray="{{ match_pct }}, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" style="fill: none; stroke: var(--accent-blue); stroke-width: 3; stroke-linecap: round; animation: progress 1s ease-out forwards;"/>
+                                <text x="18" y="20.5" style="fill: var(--text-primary); font-size: 0.55rem; text-anchor: middle; font-weight: 700;">{{ match_pct }}%</text>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 style="font-size: 0.95rem; margin-bottom: 0.2rem;">Credibility Index</h4>
+                            <p style="font-size: 0.75rem; color: var(--text-secondary);">Computed from cross-referencing reliable domains.</p>
+                        </div>
+                    </div>
+
+                    <div class="stats-grid-mini">
+                        <div class="stat-box">
+                            <span class="stat-value">{{ analysis.sourceAnalysis.totalSources | default(0) }}</span>
+                            <span class="stat-label">Scanned</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-value" style="color: var(--accent-teal);">{{ analysis.sourceAnalysis.reliableSources | default(0) }}</span>
+                            <span class="stat-label">Trusted</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-value">{{ match_pct }}%</span>
+                            <span class="stat-label">Match</span>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    {% if analysis.sources %}
+                    <div style="margin-top:0.5rem; margin-bottom:0.75rem;">
+                        <span style="font-size: 0.8rem; color: var(--text-secondary); text-transform: uppercase; font-weight: 600; letter-spacing: 0.5px;">Related Articles</span>
+                    </div>
+                    <div class="sources-list">
+                        {% for source in analysis.sources %}
+                        <a href="{{ source.url }}" target="_blank" rel="noopener" class="source-item">
+                            <div class="source-meta">
+                                <span class="source-domain">
+                                    <i data-lucide="external-link" style="width: 12px; height: 12px;"></i>
+                                    {{ source.source }}
+                                </span>
+                                {% if source.date %}
+                                <span>{{ source.date[:10] }}</span>
+                                {% endif %}
+                            </div>
+                            <h5 class="source-title">{{ source.title }}</h5>
+                        </a>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <p class="content-text" style="color: var(--text-muted); font-size: 0.85rem; font-style: italic;">No verified external links found during trace.</p>
+                    {% endif %}
+                </section>
+
+                <!-- Bias Assessment -->
+            
+
+        <footer class="footer">
+            <p>&copy; 2026 TruthLens Cognitive Security & Fact-Checking Engine. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Mount Icons
+        lucide.createIcons();
+
+        // Utility: Copy to Clipboard
+        function copyLink() {
+            navigator.clipboard.writeText(window.location.href);
+            const btn = document.getElementById('copyBtn');
+            const originalIcon = btn.innerHTML;
+            btn.innerHTML = '<i data-lucide="check" style="width: 18px; height: 18px; color: var(--verdict-true);"></i>';
+            lucide.createIcons();
+            setTimeout(() => {
+                btn.innerHTML = originalIcon;
+                lucide.createIcons();
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

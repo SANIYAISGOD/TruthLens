@@ -1,0 +1,495 @@
+/* Analysis Page Specific Styles */
+
+.analysis-main {
+    padding: 40px 20px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Cards */
+.card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+.card h3 {
+    font-size: 18px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Verdict Card */
+.verdict-card {
+    text-align: center;
+    padding: 40px;
+    margin-bottom: 30px;
+}
+
+.verdict-card.verdict-true,
+.verdict-card.verdict-verified,
+.verdict-card.verdict-likely-true {
+    background: linear-gradient(135deg, rgba(40, 167, 69, 0.2), var(--bg-secondary));
+    border-color: var(--success-color);
+}
+
+.verdict-card.verdict-false,
+.verdict-card.verdict-fake,
+.verdict-card.verdict-likely-false {
+    background: linear-gradient(135deg, rgba(220, 53, 69, 0.2), var(--bg-secondary));
+    border-color: var(--danger-color);
+}
+
+.verdict-card.verdict-mixed,
+.verdict-card.verdict-suspicious {
+    background: linear-gradient(135deg, rgba(255, 193, 7, 0.2), var(--bg-secondary));
+    border-color: var(--warning-color);
+}
+
+.verdict-card.verdict-unverified {
+    background: linear-gradient(135deg, rgba(108, 117, 125, 0.2), var(--bg-secondary));
+    border-color: var(--neutral-color);
+}
+
+.verdict-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.verdict-icon {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    font-weight: bold;
+}
+
+.verdict-true .verdict-icon,
+.verdict-verified .verdict-icon,
+.verdict-likely-true .verdict-icon {
+    background: rgba(40, 167, 69, 0.3);
+    color: var(--success-color);
+}
+
+.verdict-false .verdict-icon,
+.verdict-fake .verdict-icon,
+.verdict-likely-false .verdict-icon {
+    background: rgba(220, 53, 69, 0.3);
+    color: var(--danger-color);
+}
+
+.verdict-mixed .verdict-icon,
+.verdict-suspicious .verdict-icon {
+    background: rgba(255, 193, 7, 0.3);
+    color: var(--warning-color);
+}
+
+.verdict-unverified .verdict-icon {
+    background: rgba(108, 117, 125, 0.3);
+    color: var(--neutral-color);
+}
+
+.verdict-label {
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.verdict-info .confidence {
+    font-size: 16px;
+    color: var(--text-secondary);
+    margin-top: 4px;
+}
+
+.confidence-bar {
+    height: 8px;
+    background: var(--bg-tertiary);
+    border-radius: 4px;
+    overflow: hidden;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.confidence-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary-color), var(--success-color));
+    border-radius: 4px;
+    transition: width 0.5s ease;
+}
+
+/* Summary */
+.summary-text {
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--text-primary);
+}
+
+/* Original Text */
+.original-text {
+    background: var(--bg-color);
+    padding: 20px;
+    border-radius: 8px;
+    border-left: 4px solid var(--primary-color);
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.original-text p {
+    font-size: 14px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+/* Bias Card */
+.bias-meter {
+    margin-bottom: 20px;
+}
+
+.bias-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+}
+
+.bias-track {
+    height: 12px;
+    background: linear-gradient(90deg, 
+        var(--left-color) 0%, 
+        var(--center-color) 50%, 
+        var(--right-color) 100%
+    );
+    border-radius: 6px;
+    position: relative;
+}
+
+.bias-indicator {
+    width: 20px;
+    height: 20px;
+    background: white;
+    border: 3px solid var(--bg-color);
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.bias-details {
+    margin-top: 16px;
+}
+
+.bias-leaning {
+    margin-bottom: 12px;
+}
+
+.leaning-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.leaning-farleft { background: rgba(52, 152, 219, 0.3); color: var(--left-color); }
+.leaning-left { background: rgba(52, 152, 219, 0.2); color: var(--left-color); }
+.leaning-centerleft { background: rgba(46, 204, 113, 0.2); color: var(--center-color); }
+.leaning-center { background: rgba(46, 204, 113, 0.3); color: var(--center-color); }
+.leaning-centerright { background: rgba(231, 76, 60, 0.2); color: var(--right-color); }
+.leaning-right { background: rgba(231, 76, 60, 0.2); color: var(--right-color); }
+.leaning-farright { background: rgba(231, 76, 60, 0.3); color: var(--right-color); }
+
+.bias-explanation {
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.bias-indicators {
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.indicator-group h5 {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+}
+
+.indicator-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.tag {
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+}
+
+.left-tag { background: rgba(52, 152, 219, 0.2); color: var(--left-color); }
+.right-tag { background: rgba(231, 76, 60, 0.2); color: var(--right-color); }
+
+/* Findings */
+.findings-list {
+    list-style: none;
+}
+
+.findings-list li {
+    padding: 12px 16px;
+    background: var(--bg-tertiary);
+    border-radius: 8px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.findings-list li::before {
+    content: "•";
+    color: var(--primary-color);
+    font-weight: bold;
+    font-size: 18px;
+}
+
+/* Claims */
+.claims-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.claim-item {
+    padding: 16px;
+    background: var(--bg-tertiary);
+    border-radius: 8px;
+    position: relative;
+}
+
+.claim-type {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.claim-type.type-statistical { background: rgba(155, 89, 182, 0.3); color: #9b59b6; }
+.claim-type.type-quote { background: rgba(52, 152, 219, 0.3); color: #3498db; }
+.claim-type.type-event { background: rgba(46, 204, 113, 0.3); color: #2ecc71; }
+.claim-type.type-scientific { background: rgba(241, 196, 15, 0.3); color: #f1c40f; }
+.claim-type.type-factual { background: rgba(149, 165, 166, 0.3); color: #95a5a6; }
+.claim-type.type-opinion { background: rgba(231, 76, 60, 0.3); color: #e74c3c; }
+
+.claim-text {
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 8px;
+}
+
+.verifiable-badge {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+.verifiable-badge.verifiable {
+    background: rgba(40, 167, 69, 0.2);
+    color: var(--success-color);
+}
+
+.verifiable-badge.opinion {
+    background: rgba(108, 117, 125, 0.2);
+    color: var(--neutral-color);
+}
+
+/* Red Flags */
+.red-flags-card {
+    border-color: var(--danger-color);
+    background: linear-gradient(135deg, rgba(220, 53, 69, 0.1), var(--bg-secondary));
+}
+
+.red-flags-list {
+    list-style: none;
+}
+
+.red-flags-list li {
+    padding: 10px 16px;
+    background: rgba(220, 53, 69, 0.15);
+    border-radius: 6px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: var(--danger-color);
+}
+
+.red-flags-list li::before {
+    content: "⚠️ ";
+}
+
+/* Sources */
+.sources-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 16px;
+}
+
+.source-card {
+    display: block;
+    padding: 16px;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s ease;
+}
+
+.source-card:hover {
+    border-color: var(--primary-color);
+    transform: translateY(-2px);
+}
+
+.source-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.source-icon {
+    font-size: 16px;
+}
+
+.source-domain {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.source-title {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+    margin-bottom: 8px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.source-date {
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+/* Keywords */
+.keywords-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.keyword-tag {
+    padding: 6px 14px;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+/* Stats */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    text-align: center;
+}
+
+.stat-item {
+    padding: 20px;
+    background: var(--bg-tertiary);
+    border-radius: 8px;
+}
+
+.stat-value {
+    display: block;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 8px;
+}
+
+.stat-label {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+/* Meta */
+.meta-card {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.meta-card p {
+    margin-bottom: 4px;
+}
+
+/* Actions */
+.actions-section {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .verdict-header {
+        flex-direction: column;
+    }
+    
+    .bias-indicators {
+        grid-template-columns: 1fr;
+    }
+    
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .sources-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Print Styles */
+@media print {
+    body {
+        background: white;
+        color: black;
+    }
+    
+    .card {
+        border: 1px solid #ddd;
+        break-inside: avoid;
+    }
+    
+    .actions-section {
+        display: none;
+    }
+}

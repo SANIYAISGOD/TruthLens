@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TruthLens - AI Fact Checker</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="icon" href="/static/icons/favicon.ico" type="image/x-icon">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">🔍</span>
+                <h1>TruthLens</h1>
+            </div>
+            <p class="tagline">AI-Powered Fact Checking & Bias Analysis</p>
+            <nav class="nav">
+                <a href="/" class="nav-link active">Home</a>
+                <a href="/about" class="nav-link">About</a>
+                <a href="/api-docs" class="nav-link">API</a>
+            </nav>
+        </header>
+
+        <main class="main">
+            <section class="hero">
+                <h2>Verify News. Detect Bias. Know the Truth.</h2>
+                <p>TruthLens uses advanced AI to analyze news content, verify claims against multiple sources, and detect political bias.</p>
+            </section>
+
+            <section class="analyze-section">
+                <div class="input-container">
+                    <h3>Analyze News Content</h3>
+                    <textarea id="news-input" placeholder="Paste news article or claim to analyze..."></textarea>
+                    <button id="analyze-btn" class="primary-btn">
+                        <span>🔍</span> Analyze
+                    </button>
+                </div>
+            </section>
+
+            <section id="results-section" class="results-section hidden">
+                <!-- Results will be inserted here -->
+            </section>
+
+            <section class="features">
+                <div class="feature">
+                    <span class="feature-icon">📊</span>
+                    <h4>Fact Verification</h4>
+                    <p>Cross-reference claims against thousands of news sources using GDELT's global news database.</p>
+                </div>
+                <div class="feature">
+                    <span class="feature-icon">⚖️</span>
+                    <h4>Bias Detection</h4>
+                    <p>Identify political leaning from left to right with detailed explanation of bias indicators.</p>
+                </div>
+                <div class="feature">
+                    <span class="feature-icon">🎙️</span>
+                    <h4>Audio Analysis</h4>
+                    <p>Transcribe and analyze audio content from YouTube videos using Whisper AI.</p>
+                </div>
+                <div class="feature">
+                    <span class="feature-icon">🔌</span>
+                    <h4>Browser Extension</h4>
+                    <p>Quick fact-check any text by selecting it on any webpage with our Chrome extension.</p>
+                </div>
+            </section>
+
+            <section class="cta">
+                <h3>Get the TruthLens Extension</h3>
+                <p>Fact-check news directly in your browser. Select text, right-click, and get instant analysis.</p>
+                <a href="/extension" class="primary-btn">
+                    <span>📥</span> Download Extension
+                </a>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h5>TruthLens</h5>
+                    <p>Fighting misinformation with AI technology.</p>
+                </div>
+                <div class="footer-section">
+                    <h5>Links</h5>
+                    <a href="/about">About</a>
+                    <a href="/privacy">Privacy Policy</a>
+                    <a href="/api-docs">API Documentation</a>
+                </div>
+                <div class="footer-section">
+                    <h5>Powered By</h5>
+                    <p>GDELT Project • Google Gemini • OpenAI Whisper</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 TruthLens. Open Source Fact Checking.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

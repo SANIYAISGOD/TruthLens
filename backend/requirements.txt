@@ -1,0 +1,23 @@
+# TruthLens Backend Dependencies
+
+# Web Framework
+flask==3.0.0
+flask-cors==4.0.0
+
+# Environment Variables
+python-dotenv==1.0.0
+
+# HTTP Requests
+requests==2.31.0
+
+# Audio Transcription (Whisper) - optional, only needed for YouTube audio capture
+# openai-whisper==20231117
+
+# AI - Groq (llama-3.1-8b-instant)
+groq==0.9.0
+
+# Database
+# SQLite is built-in, no additional package needed
+
+# For production deployment
+gunicorn==21.2.0

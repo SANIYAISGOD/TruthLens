@@ -1,0 +1,10 @@
+{
+  "name": "truthlens-backend",
+  "version": "1.0.0",
+  "description": "TruthLens Backend Server",
+  "scripts": {
+    "start": "python app.py",
+    "dev": "python app.py",
+    "install-python": "pip install -r requirements.txt"
+  }
+}
